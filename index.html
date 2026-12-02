@@ -221,7 +221,7 @@ body:has(#trainingScreen:not([hidden])) main{max-width:1460px;padding:18px 24px 
 #candleExampleButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 #candleExampleButtons button{min-height:44px;padding:6px}
 #candleExampleButtons button[aria-pressed=true],.lesson-inline-options button[aria-pressed=true]{border-color:#f7c66b;color:#f7c66b}
-#thaiPatternAtlas{margin:18px 0}.atlas-card{display:flex;flex-direction:column;gap:6px}.atlas-card h3{margin:0}.atlas-card small{color:#c3cad7}.atlas-card .guide-chart{margin:4px 0}.guide-candle.neutral{color:#eac77d}.atlas-line{height:auto;aspect-ratio:2}.atlas-segment{position:absolute;width:calc(var(--length) * .5%);height:3px;border-radius:2px;background:#77dccc;transform-origin:left center;transform:rotate(var(--angle))}#thaiPatternAtlas .atlas-topic{border:1px solid #46546a;border-radius:10px;padding:0 12px;margin:10px 0}#thaiPatternAtlas summary{padding:10px 0;line-height:1.5}#thaiPatternAtlas .atlas-topic>details{margin:0 0 8px 12px}#thaiPatternAtlas .atlas-topic>summary{color:#f7c66b}</style>
+#thaiPatternAtlas{margin:18px 0}.atlas-card{display:flex;flex-direction:column;gap:6px}.atlas-card h3{margin:0}.atlas-card small{color:#c3cad7}.atlas-card .guide-chart{margin:4px 0}.guide-candle.neutral{color:#eac77d}.atlas-line{height:auto;aspect-ratio:2}.atlas-segment{position:absolute;width:calc(var(--length) * .5%);height:3px;border-radius:2px;background:#77dccc;transform-origin:left center;transform:rotate(var(--angle))}#thaiPatternAtlas .atlas-topic{border:1px solid #46546a;border-radius:10px;padding:0 12px;margin:10px 0}#thaiPatternAtlas summary{padding:10px 0;line-height:1.5}#thaiPatternAtlas .atlas-topic>details{margin:0 0 8px 12px}#thaiPatternAtlas .atlas-topic>summary{color:#f7c66b}#accountToolbar #trainingHome{color:#f7c66b;border-color:#806238}</style>
 <div id="loginBackdrop" aria-hidden="true"><span style="--x:3%;--y:72%;--wick:8%"></span><span style="--x:7.1%;--y:66%;--wick:15%"></span><span class="down" style="--x:11.2%;--y:68%;--wick:14%"></span><span style="--x:15.299999999999999%;--y:58%;--wick:13%"></span><span style="--x:19.4%;--y:53%;--wick:12%"></span><span class="down" style="--x:23.5%;--y:56%;--wick:11%"></span><span style="--x:27.599999999999998%;--y:48%;--wick:10%"></span><span style="--x:31.699999999999996%;--y:42%;--wick:9%"></span><span class="down" style="--x:35.8%;--y:45%;--wick:8%"></span><span style="--x:39.9%;--y:35%;--wick:15%"></span><span style="--x:44%;--y:30%;--wick:14%"></span><span class="down" style="--x:48.099999999999994%;--y:37%;--wick:13%"></span><span class="down" style="--x:52.199999999999996%;--y:40%;--wick:12%"></span><span class="down" style="--x:56.3%;--y:47%;--wick:11%"></span><span style="--x:60.39999999999999%;--y:41%;--wick:10%"></span><span style="--x:64.5%;--y:32%;--wick:9%"></span><span style="--x:68.6%;--y:25%;--wick:8%"></span><span class="down" style="--x:72.69999999999999%;--y:28%;--wick:15%"></span><span style="--x:76.8%;--y:18%;--wick:14%"></span><span class="down" style="--x:80.89999999999999%;--y:20%;--wick:13%"></span><span style="--x:85%;--y:12%;--wick:12%"></span><span class="down" style="--x:89.1%;--y:15%;--wick:11%"></span><span style="--x:93.19999999999999%;--y:8%;--wick:10%"></span><span class="down" style="--x:97.3%;--y:11%;--wick:9%"></span></div><main><section id="loginScreen" aria-label="เข้าสู่ระบบ Trading Lab">
 <p class="brand">PUROnGXAU</p>
 <h1 id="loginTitle">เข้าสู่ระบบ</h1><p id="loginIntro">เข้าสู่ระบบเพื่อเริ่มฝึกและดูสมุดบันทึกของคุณ</p>
@@ -253,7 +253,7 @@ body:has(#trainingScreen:not([hidden])) main{max-width:1460px;padding:18px 24px 
 <div id="trainingScreen" hidden inert>
 <header id="signedIn" hidden>
   <div class="workspace-brand"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>PUROnGXAU</strong><small>ห้องฝึกเทรดทอง XAUUSD</small></div></div>
-  <div class="workspace-account"><p id="accountName"></p><div id="accountToolbar"><button type="button" id="refreshTraining">รีเฟรช</button><button type="button" id="signOut">ออกจากระบบ</button></div></div>
+  <div class="workspace-account"><p id="accountName"></p><div id="accountToolbar"><button type="button" id="trainingHome">หน้าหลัก</button><button type="button" id="refreshTraining">รีเฟรช</button><button type="button" id="signOut">ออกจากระบบ</button></div></div>
 </header>
 <output id="trainingAccountStatus" aria-live="polite"></output>
 <div class="workspace-layout">
@@ -1076,6 +1076,12 @@ for(const button of document.querySelectorAll('[data-inline-lesson]')){
     }
   };
 }
+$('trainingHome').onclick=()=>{
+  switchMode('candle');
+  if(trainingMode!=='candle')return;
+  $('lessonPicker').open=false;
+  window.scrollTo(0,0);
+};
 $('lessonNext').onclick=()=>{
   const nextLesson=lessons[currentLessonIndex()+1];
   if(!nextLesson)return;
